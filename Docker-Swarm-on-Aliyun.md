@@ -75,7 +75,7 @@ mv docker-machine* /usr/local/bin
 [https://github.com/denverdino/machine/blob/master/docs/drivers/aliyun.md](https://github.com/denverdino/machine/blob/master/docs/drivers/aliyun.md)
 
 或执行如下命令来显示所有可能的配置参数
-
+（由于某些众所周知的网络因素会导致连接docker资源地址出问题，在真正创建ECS机器前请先配置环境变量export MACHINE_DOCKER_INSTALL_URL=http://docker-mirror.oss-cn-hangzhou.aliyuncs以使用阿里云镜像地址）
 ```
 docker-machine create -d aliyunecs
 ```
