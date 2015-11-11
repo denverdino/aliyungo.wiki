@@ -19,7 +19,7 @@ export MACHINE_DOCKER_INSTALL_URL=http://docker-mirror.oss-cn-hangzhou.aliyuncs.
 ```
 
 ## DockerHub加速器
-通过```docker-machine create```创建机器完成后，可使用[阿里云开发者平台](http://dev.aliyun.com/)提供的加速器提升从国内访问Docker官方镜像的速度。详细使用和配置步骤如下：
+[阿里云开发者平台](http://dev.aliyun.com/)提供了提升从国内访问Docker官方镜像速度的加速器，详细使用和配置步骤如下：
 
 1. 加入阿里云开发者平台  
 点击[开发者平台首页](http://dev.aliyun.com/)的“加入开发者平台”，就会跳转到如下所示页面，填写相关信息后完成入驻。
@@ -33,6 +33,12 @@ export MACHINE_DOCKER_INSTALL_URL=http://docker-mirror.oss-cn-hangzhou.aliyuncs.
 	docker-machine ssh default "echo 'EXTRA_ARGS=\"--registry-mirror=https://<your_mirror_accelerate_address>\"' | sudo tee -a /var/lib/boot2docker/profile"
 	docker-machine restart default
 	```
+注：对于使用```docker-machine```在阿里云上创建ECS的用户，可以在创建时直接传入下述参数使用加速器：
+
+	```
+	--engine-opt registry-mirror=https://<your_mirror_accelerate_address>.mirror.aliyuncs.com
+	```
+
 3. 镜像服务&镜像仓库   
 开发者平台还提供了[镜像服务](http://dev.aliyun.com/search.html)和镜像仓库供用户玩转Docker。要使用镜像仓库，用户首现需要设置命名空间和密码，如下图所示：
 ![命名空间设置](https://img.alicdn.com/imgextra/i1/1680750387/TB2uT5phXXXXXcNXXXXXXXXXXXX_!!1680750387.png)
