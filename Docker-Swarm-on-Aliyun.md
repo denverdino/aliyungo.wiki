@@ -110,7 +110,7 @@ docker-machine create --driver aliyunecs --swarm --swarm-master --swarm-discover
 * --swarm： 创建Swarm集群
 * --swarm-master：创建Swarm集群Master节点
 * --swarm-discovery token://a47fb27ce0947b9f93b40b1210ff26d4：用于指明Swarm集群的发现协议
-* --engine-insecure-registry registry.mirrors.aliyuncs.com：配置[阿里云的Docker镜像目录服务](http://help.aliyun.com/knowledge_detail.htm?knowledgeId=5974865)，这样ECS节点可以通过内网连接该registry, 你也可以配置成为自己的私有Docker registry访问地址.
+* --engine-insecure-registry registry.mirrors.aliyuncs.com：配置[阿里云的Docker镜像目录服务](http://help.aliyun.com/knowledge_detail.htm?knowledgeId=5974865)，这样ECS节点可以通过内网连接该registry, 你也可以配置成为自己的私有Docker registry访问地址。建议直接改用`--engine-opt registry-mirror=xxxx`来设置阿里云加速器地址，详见[国内加速访问Docker相关资源](https://github.com/denverdino/aliyungo/wiki/Speed-Up-Docker-Access-In-China)  
 * swarm-ecs-master: 是集群master节点的名称，之后可以在docker-machine中利用它进行访问和管理
 * Master节点也会注册成为一个集群节点提供服务，只是其之上部署了Swarm Manger对外提供集群访问
 * 如果不指定创建虚机节点所需的虚机镜像，ECS driver会自动选择最新的Ubuntu 14.04镜像
@@ -193,17 +193,14 @@ export DOCKER_HOST="tcp://182.92.235.65:2376"
 export DOCKER_CERT_PATH="/home/ubuntu/.docker/machine/machines/swarm-ecs-master"
 export DOCKER_MACHINE_NAME="swarm-ecs-master"
 # Run this command to configure your shell: 
-# eval "$(docker-machine env swarm-ecs-master)"
+# eval "$(docker-machine env --swarm swarm-ecs-master)"
 ```
 
 注意：Docker Swarm Master的访问端口是3376
 可以利用下面的命令在Shell中配置访问Swarm集群所需环境变量
 
 ```
-export DOCKER_TLS_VERIFY="1"
-export DOCKER_HOST="tcp://182.92.235.65:3376"
-export DOCKER_CERT_PATH="/home/ubuntu/.docker/machine/machines/swarm-ecs-master"
-export DOCKER_MACHINE_NAME="swarm-ecs-master"
+eval "$(docker-machine env --swarm swarm-ecs-master)
 ```
 
 配置成功之后，我们就可以像访问本地Docker环境一样访问Docker集群
@@ -270,13 +267,13 @@ No Proxy:
 
 ```
 web:
-  image: registry.mirrors.aliyuncs.com/library/wordpress:latest
+  image:  wordpress:latest
   ports:
     - "80:80"
   links:
     - db:mysql
 db:
-  image: registry.mirrors.aliyuncs.com/library/mysql:5.6
+  image:  mysql:5.6
   environment:
     MYSQL_ROOT_PASSWORD: password
 ```
@@ -288,14 +285,6 @@ db:
 * “web”容器通过容器链接，使用“db”服务来创建所需的数据库。
 
 为了在Swarm集群上部署应用，我们需要执行以下命令
-
-下载应用所需的Docker镜像（可选）
-
-```
-ubuntu@ubuntu:~/docker-machine$ docker-compose pull --allow-insecure-ssl
-Pulling db (registry.mirrors.aliyuncs.com/library/mysql:5.6)...
-Pulling web (registry.mirrors.aliyuncs.com/library/wordpress:latest)...
-```
 
 启动应用所需的Docker容器
 
