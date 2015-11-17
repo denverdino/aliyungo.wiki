@@ -200,7 +200,7 @@ export DOCKER_MACHINE_NAME="swarm-ecs-master"
 可以利用下面的命令在Shell中配置访问Swarm集群所需环境变量
 
 ```
-eval "$(docker-machine env --swarm swarm-ecs-master)
+eval "$(docker-machine env --swarm swarm-ecs-master)"
 ```
 
 配置成功之后，我们就可以像访问本地Docker环境一样访问Docker集群
