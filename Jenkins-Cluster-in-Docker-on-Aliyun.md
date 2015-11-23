@@ -9,7 +9,7 @@
 
 由于国内连接DockerHub很慢且失败概率很高，建议首先通过[阿里云开发者平台](http://dev.aliyun.com/)申请免费加速器，详见[国内加速访问Docker相关资源](https://github.com/denverdino/aliyungo/wiki/Speed-Up-Docker-Access-In-China)一文。
 
-> 后面涉及到的加速器地址均用https://<your_mirror_accelerate_address>.mirror.aliyuncs.com代替
+> 后面涉及到的加速器地址均用https://\<your_mirror_accelerate_address>.mirror.aliyuncs.com代替
 
 ## 创建ECS Swarm集群
 
