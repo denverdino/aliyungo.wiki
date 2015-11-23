@@ -134,7 +134,7 @@
 	```
 3. 初始化Jenkins master配置，确保slave连接到master。
 
-	从上面返回的PORTS信息可以看到，这里Jenkins对外暴露的<IP:端口>为139.129.29.75:80。通过浏览器打开http://139.129.29.75:80，显示页面如下：
+	从上面返回的PORTS信息可以看到，这里Jenkins对外暴露的<IP:端口>为139.129.29.75:80。通过浏览器打开[http://139.129.29.75:80](http://139.129.29.75:80)，显示页面如下：
 	
 	![Jenkins](https://img.alicdn.com/imgextra/i1/1680750387/TB2dd8HhFXXXXXjXXXXXXXXXXXX_!!1680750387.png)
 	
