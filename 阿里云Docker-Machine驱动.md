@@ -140,6 +140,8 @@ Docker Machine是一个可以帮助开发者在自己本地电脑或云服务提
 ----
 
 本文简单介绍了Docker Machine ECS Driver的使用方法和相关知识，演示了通过ECS Driver创建ECS机器与删除ECS机器的过程，希望能帮助大家了解Docker Machine，了解ECS。
+
 如果你有任何建议或意见，或是在使用过程中发现了什么问题欢迎发信给作者（weiyuan.yl@alibaba-inc.com），或者在Github上与作者沟通。
+
 如果你希望对ECS driver进行定制修改，可以从Github直接获取源代码并编译包含ECS driver的Docker Machine。 地址：https://github.com/denverdino/machine
 
