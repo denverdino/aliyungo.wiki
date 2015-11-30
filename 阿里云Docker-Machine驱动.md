@@ -18,13 +18,13 @@ Docker Machine是一个可以帮助开发者在自己本地电脑或云服务提
 ### 安装Docker Machine和阿里云ECS驱动
 
 ----
-1. 安装Docker Machine
+##### 1. 安装Docker Machine
 
 最简单的办法是需要安装Docker开发工具箱[docker-toolbox](https://www.docker.com/docker-toolbox), 这是docker的工具包，包含了Docker Engine, Docker Machine在内的一系列工具。
 
 如果你需要单独安装Docker Machine可以参考官方的安装文档 [Install Docker Machine](http://docs.docker.com/machine/install-machine/)。
 
-2. 获取ECS Driver
+##### 2. 获取ECS Driver
 
 你可以直接从下载阿里云ECS Driver编译结果，这些版本是基于Docker Machine的0.5开发版的基础上自动编译完成的：
 
@@ -33,7 +33,7 @@ Docker Machine是一个可以帮助开发者在自己本地电脑或云服务提
     * Mac OSX 64bit: [docker-machine-driver-aliyunecs_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz)
 
 
-3. 安装ECS Driver
+##### 3. 安装ECS Driver
 
     Docker Machine要求Driver的binary在系统路径（Mac OSX为例就是$PATH包含的路径）下即可，这样Docker Machine可以直接访问到。
     Mac OSX下安装命令其实就是将driver的binary拷贝到了/usr/local/bin目录下，Mac OSX下的命令如下所示：
@@ -45,7 +45,7 @@ Docker Machine是一个可以帮助开发者在自己本地电脑或云服务提
     mv docker-machine/* /usr/local/bin
     ```
 
-使用Docker Machine ECS Driver
+### 使用Docker Machine ECS Driver
 ----
 1. 配置环境变量 （TODO 修改Docker Mirror地址）
 
