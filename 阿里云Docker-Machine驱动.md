@@ -35,15 +35,15 @@ Docker Machine是一个可以帮助开发者在自己本地电脑或云服务提
 
 ##### 3. 安装ECS Driver
 
-    Docker Machine要求Driver的binary在系统路径（Mac OSX为例就是$PATH包含的路径）下即可，这样Docker Machine可以直接访问到。
-    Mac OSX下安装命令其实就是将driver的binary拷贝到了/usr/local/bin目录下，Mac OSX下的命令如下所示：
+Docker Machine要求Driver的binary在系统路径（Mac OSX为例就是$PATH包含的路径）下即可，这样Docker Machine可以直接访问到。
+Mac OSX下安装命令其实就是将driver的binary拷贝到了/usr/local/bin目录下，Mac OSX下的命令如下所示：
     
-    ```
-    mkdir docker-machine
-    # Download and unzip Aliyun ECS driver
-    curl -L https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz >driver-aliyunecs.tgz && tar xzvf driver-aliyunecs.tgz && rm driver-aliyunecs.tgz
-    mv docker-machine/* /usr/local/bin
-    ```
+```
+mkdir docker-machine
+# Download and unzip Aliyun ECS driver
+curl -L https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz >driver-aliyunecs.tgz && tar xzvf driver-aliyunecs.tgz && rm driver-aliyunecs.tgz
+mv docker-machine/* /usr/local/bin
+```
 
 ### 使用Docker Machine ECS Driver
 ----
