@@ -28,9 +28,9 @@ Docker Machine是一个可以帮助开发者在自己本地电脑或云服务提
 
 你可以直接从下载阿里云ECS Driver编译结果，这些版本是基于Docker Machine的0.5开发版的基础上自动编译完成的：
 
-    * Windows 64bit: [docker-machine-driver-aliyunecs_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz)
-    * Linux 64bit: [docker-machine-driver-aliyunecs_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz)
-    * Mac OSX 64bit: [docker-machine-driver-aliyunecs_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz)
+* Windows 64bit: [docker-machine-driver-aliyunecs_windows-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_windows-amd64.tgz)
+* Linux 64bit: [docker-machine-driver-aliyunecs_linux-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_linux-amd64.tgz)
+* Mac OSX 64bit: [docker-machine-driver-aliyunecs_darwin-amd64.tgz](https://drone.io/github.com/denverdino/machine/files/driver/docker-machine-driver-aliyunecs_darwin-amd64.tgz)
 
 
 ##### 3. 安装ECS Driver
