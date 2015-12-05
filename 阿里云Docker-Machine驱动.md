@@ -57,13 +57,13 @@ mv docker-machine/* /usr/local/bin
     export ECS_ACCESS_KEY_SECRET=<your_access_key_secret> 
     export ECS_REGION=cn-qingdao 
     export ECS_SSH_PASSWORD=just4test 
-    export MACHINE_DOCKER_INSTALL_URL=http://repo.aliyun.com/docker-engine/mirrors.html
-    # Optional for testing with VPC
+    export MACHINE_DOCKER_INSTALL_URL= http://acs-public-mirror.oss-cn-hangzhou.aliyuncs.com/docker-engine/internet
+    # Optional for VPC only
     export ECS_VPC_ID=<your_vpc_id>
     export ECS_VSWITCH_ID=<your_vswitchid>
     ```
     
-    注1：由于Docker Engine的官方repo在国内访问非常不稳定，MACHINE_DOCKER_INSTALL_URL这个环境变量请一定配置到如上所示的阿里云镜像站点，否则可能在创建机器时出现Error Creating machine: Error running provisioning: error installing docker之类的错误。在阿里云内网可以使用 http://repo.aliyun.com/docker-engine/mirrors-intranet.html 作为Docker Engine的安装镜像
+    注1：由于Docker Engine的官方repo在国内访问非常不稳定，MACHINE_DOCKER_INSTALL_URL这个环境变量请一定配置到如上所示的阿里云镜像站点，否则可能在创建机器时出现Error Creating machine: Error running provisioning: error installing docker之类的错误。在阿里云内网可以使用 http://acs-public-mirror.oss-cn-hangzhou.aliyuncs.com/docker-engine/intranet 作为Docker Engine的安装镜像
     注2：如果没有VPC相关配置，请不要配置ECS_VPC_ID和ECS_VSWITCH_ID这两个环境变量。
     
 2. 使用ECS Driver来创建与删除ECS机器
